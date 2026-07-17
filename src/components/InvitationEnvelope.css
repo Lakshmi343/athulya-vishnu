@@ -98,7 +98,7 @@
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
   z-index: 3;
-  clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+  clip-path: polygon(0 0, 50% 72%, 100% 0, 100% 100%, 0 100%);
   pointer-events: none; /* Let clicks pass to seal */
 }
 
@@ -114,7 +114,7 @@
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
   z-index: 4;
-  clip-path: polygon(0 0, 100% 0, 50% 55%);
+  clip-path: polygon(0 0, 100% 0, 50% 72%);
   transform-origin: top;
   pointer-events: none;
   transform-style: preserve-3d;
@@ -138,24 +138,110 @@
   transform: rotateX(180deg);
   backface-visibility: hidden;
   border-radius: 12px;
+  border-radius: 12px;
+}
+
+.wax-seal-container {
+  position: absolute;
+  top: 72%; /* Adjusted to match the baked-in seal position */
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 130px;
+  height: 130px;
+  z-index: 20;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 
 .wax-seal-btn {
-  position: absolute;
-  top: 55%; /* Match the flap tip at 55% */
-  left: 50%;
-  transform: translate(-50%, -50%);
-  width: 90px;
-  height: 90px;
-  z-index: 20;
-  cursor: pointer;
-  mix-blend-mode: multiply;
-}
-
-.wax-seal-btn img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  border-radius: 50%;
+  position: absolute;
+  /* Add a gentle glow to indicate it's clickable */
+  box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.5);
+  animation: pulse-glow 2s infinite cubic-bezier(0.66, 0, 0, 1);
+}
+
+.floating-open-text {
+  position: absolute;
+  top: -50px; /* Floating clearly above the seal */
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--font-primary);
+  font-size: 2rem; /* Much larger */
+  font-weight: 700;
+  letter-spacing: 6px;
+  color: #FFFFFF; /* White for high contrast */
+  text-transform: uppercase;
+  text-shadow: 0 0 15px rgba(197, 160, 89, 1), 0 2px 6px rgba(0,0,0,0.8);
+  z-index: 25;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.glow-bloom {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 60px;
+  height: 20px;
+  background: radial-gradient(ellipse at center, rgba(197, 160, 89, 0.4) 0%, rgba(197, 160, 89, 0) 70%);
+  z-index: -1;
+  filter: blur(4px);
+  animation: breathe 3s infinite ease-in-out;
+}
+
+.energy-ring {
+  position: absolute;
+  width: 110%;
+  height: 110%;
+  border: 1px solid rgba(197, 160, 89, 0.3);
+  border-radius: 50%;
+  border-top-color: transparent;
+  border-bottom-color: transparent;
+  animation: spin 8s linear infinite;
+  pointer-events: none;
+}
+
+.particle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background-color: var(--color-gold-light);
+  border-radius: 50%;
+  box-shadow: 0 0 4px var(--color-gold);
+  opacity: 0;
+}
+
+.particle-1 { top: -10px; left: -10px; animation: float-sparkle 4s infinite 0.2s; }
+.particle-2 { top: 10px; right: -15px; animation: float-sparkle 3s infinite 1.5s; }
+.particle-3 { bottom: -5px; left: 50%; animation: float-sparkle 5s infinite 0.8s; }
+
+@keyframes float-sparkle {
+  0% { transform: translateY(0) scale(0.5); opacity: 0; }
+  50% { opacity: 1; transform: translateY(-10px) scale(1.2); }
+  100% { transform: translateY(-20px) scale(0); opacity: 0; }
+}
+
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes breathe {
+  0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+  50% { opacity: 1; transform: translate(-50%, -50%) scale(1.3); }
+}
+
+@keyframes pulse-glow {
+  to {
+    box-shadow: 0 0 0 30px rgba(197, 160, 89, 0);
+  }
 }
 
 /* Mobile responsive adjustments */

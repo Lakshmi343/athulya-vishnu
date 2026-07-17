@@ -30,7 +30,20 @@ const InvitationEnvelope = ({ onOpen }) => {
         transition={{ duration: 1.4, delay: 0.8, ease: [0.165, 0.84, 0.44, 1] }}
       >
         <div className="inner-card-content">
-           <h2 className="cursive-text maroon-text names-inner">Athulya & Vishnu</h2>
+           <AnimatePresence>
+             {isOpen && (
+               <motion.div
+                 initial={{ opacity: 0, y: 15 }}
+                 animate={{ opacity: 1, y: 0 }}
+                 transition={{ delay: 1.5, duration: 0.8 }}
+               >
+                 <h3 className="gold-text" style={{ fontFamily: "'Playfair Display', serif", fontStyle: "normal", marginBottom: "15px", fontSize: "1rem", letterSpacing: "3px" }}>
+                   WELCOME TO OUR WEDDING
+                 </h3>
+               </motion.div>
+             )}
+           </AnimatePresence>
+           <h2 className="cursive-text maroon-text names-inner"><span style={{ fontFamily: "'Alex Brush', cursive", fontSize: "1.25em", marginRight: "2px" }}>A</span>thulya & Vishnu</h2>
            <p className="accent-text gold-text tagline-inner">TOGETHER FOREVER</p>
         </div>
       </motion.div>
@@ -53,19 +66,32 @@ const InvitationEnvelope = ({ onOpen }) => {
         <div className="flap-back"></div>
       </motion.div>
 
-      {/* 6. Clickable Wax Seal */}
+      {/* 6. Clickable Wax Seal with Floating Text */}
       <AnimatePresence>
         {!isOpen && (
           <motion.div 
-            className="wax-seal-btn"
+            className="wax-seal-container"
             onClick={handleSealClick}
             initial={{ scale: 0.8, opacity: 0 }}
             animate={{ scale: 1, opacity: 1 }}
-            exit={{ scale: 1.5, opacity: 0, filter: "blur(5px)" }}
+            exit={{ scale: 1.5, opacity: 0 }}
             transition={{ duration: 0.4 }}
-            whileHover={{ scale: 1.15, filter: "drop-shadow(0 0 15px rgba(197, 160, 89, 0.9))" }}
           >
-            <img src="/assets/wax_seal.png" alt="Click to open" />
+            <motion.div 
+              className="floating-open-text"
+              animate={{ x: "-50%", y: [0, -8, 0], opacity: [0.8, 1, 0.8] }}
+              transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
+            >
+              OPEN
+              <div className="glow-bloom"></div>
+              <div className="particle particle-1"></div>
+              <div className="particle particle-2"></div>
+              <div className="particle particle-3"></div>
+            </motion.div>
+            
+            <div className="energy-ring"></div>
+            
+            <div className="wax-seal-btn pulse-glow"></div>
           </motion.div>
         )}
       </AnimatePresence>

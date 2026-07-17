@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { MapPin, Calendar, Heart, Image as ImageIcon, ArrowDown, Map } from 'lucide-react';
+import { MapPin, Calendar, Heart, Image as ImageIcon, Map } from 'lucide-react';
 import GoldenParticles from './GoldenParticles';
 import './InvitationCard.css';
 
@@ -18,6 +18,11 @@ const AnimatedCard = ({ children, className = '', delay = 0 }) => (
 );
 
 const InvitationCard = ({ data }) => {
+  const handleMapClick = (venue) => {
+    const query = encodeURIComponent(venue.replace(/\n/g, ' '));
+    window.open(`https://www.google.com/maps/search/?api=1&query=${query}`, '_blank');
+  };
+
   return (
     <div className="invitation-page-wrapper">
       {/* 1. Fullscreen Hero Section */}
@@ -29,9 +34,9 @@ const InvitationCard = ({ data }) => {
           animate={{ opacity: 1, y: 0, scale: 1 }}
           transition={{ duration: 1.2, delay: 0.5, ease: "easeOut" }}
         >
-          <p className="hero-small-text tracking-wide">TOGETHER WITH THEIR FAMILIES</p>
+          <p className="hero-small-text tracking-wide" style={{ textTransform: 'capitalize' }}>You Are Cordially Invited To Celebrate The Wedding Of</p>
           <h1 className="hero-names cursive-text maroon-text">
-            Athulya <br/>
+            <span style={{ fontFamily: "'Alex Brush', cursive", fontSize: "1.25em", marginRight: "3px" }}>A</span>thulya <br/>
             <span className="hero-ampersand gold-text">&</span> <br/>
             Vishnu
           </h1>
@@ -46,19 +51,12 @@ const InvitationCard = ({ data }) => {
             <span className="date-part">2026</span>
           </div>
           <p className="hero-day">SUNDAY</p>
-          <div className="hero-venue">
+          <div className="hero-venue" onClick={() => handleMapClick(data.weddingDetails.venue)} style={{ cursor: 'pointer' }}>
             <MapPin size={18} className="gold-text inline-icon" />
             <span style={{ whiteSpace: 'pre-line' }}>{data.weddingDetails.venue}</span>
           </div>
         </motion.div>
 
-        <motion.div 
-          className="scroll-indicator"
-          animate={{ y: [0, 10, 0] }}
-          transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
-        >
-          <ArrowDown size={30} className="gold-text" />
-        </motion.div>
       </section>
 
       {/* 2. Detailed Info Section (Grid Layout) */}
@@ -117,11 +115,14 @@ const InvitationCard = ({ data }) => {
               <div className="floral-corner top-left"></div>
               <div className="floral-corner bottom-right"></div>
               <div className="title-banner">THE BRIDE</div>
-              <h3 className="cursive-text maroon-text names-large mt-20">{data.bride}</h3>
+              <h3 className="cursive-text maroon-text names-large mt-20">
+                <span style={{ fontFamily: "'Alex Brush', cursive", fontSize: "1.25em", marginRight: "3px" }}>{data.bride.charAt(0)}</span>
+                {data.bride.slice(1)}
+              </h3>
               <p className="parents-text mt-10">Beloved Daughter of</p>
               {/* Using placeholder for parents as we only have groom's in data, but user asked for "Parent Names" */}
-              <p className="parents-names">Mr. BrideFather & Mrs. BrideMother</p>
-              <p className="address-text">Bride House Address<br/>City, State</p>
+              <p className="parents-names">Mr. Ganeshan & Mrs. Reena Ganeshan</p>
+              <p className="address-text">Mepparambath House<br/>Thrithallur, Kavilakkad</p>
             </AnimatedCard>
 
             {/* Row 3: Groom */}
@@ -138,7 +139,7 @@ const InvitationCard = ({ data }) => {
               <MapPin size={24} className="icon gold-text" />
               <p className="detail-label gold-text">WEDDING VENUE</p>
               <p className="detail-value bold-text">{data.weddingDetails.venue}</p>
-              <button className="map-btn mt-20">
+              <button className="map-btn mt-20" onClick={() => handleMapClick(data.weddingDetails.venue)}>
                 <Map size={16} /> Open in Google Maps
               </button>
             </AnimatedCard>
@@ -155,6 +156,9 @@ const InvitationCard = ({ data }) => {
                 <div className="rec-half">
                   <p className="detail-label gold-text">VENUE</p>
                   <p className="detail-value small-text">{data.receptionDetails.venue}</p>
+                  <button className="map-btn mt-10" onClick={() => handleMapClick(data.receptionDetails.venue)} style={{ padding: '8px 15px', fontSize: '0.8rem' }}>
+                    <Map size={14} /> View Map
+                  </button>
                 </div>
               </div>
             </AnimatedCard>
@@ -171,17 +175,23 @@ const InvitationCard = ({ data }) => {
             <AnimatedCard className="grid-compliments span-2" delay={0.2}>
               <p className="detail-label gold-text">WITH BEST COMPLIMENTS FROM</p>
               <div className="chips-container mt-10">
-                {data.compliments.split(',').map((name, i) => (
-                  <span key={i} className="name-chip">{name.trim().replace('AND', '&').replace('\n', ' ')}</span>
-                ))}
+                {data.compliments.split(',').map((name, i) => {
+                  const cleanedName = name.trim().replace('\n', ' ');
+                  const isLastWithFamily = cleanedName.includes('& FAMILY MEMBERS');
+                  const displayName = isLastWithFamily ? cleanedName.replace('& FAMILY MEMBERS', '').trim() : cleanedName;
+                  return <span key={i} className="name-chip">{displayName}</span>;
+                })}
               </div>
+              {data.compliments.includes('& FAMILY MEMBERS') && (
+                <p className="detail-value small-text mt-10" style={{ fontStyle: 'italic', color: 'var(--color-gold)' }}>
+                  & Family Members
+                </p>
+              )}
             </AnimatedCard>
 
           </div>
           
-          <div className="action-buttons editorial-actions mt-20">
-            <button className="action-btn primary-btn"><Heart size={18} /><span>RSVP Now</span></button>
-          </div>
+          
 
         </div>
       </section>
