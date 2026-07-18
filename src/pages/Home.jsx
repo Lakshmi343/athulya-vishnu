@@ -1,36 +1,43 @@
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { useNavigate } from 'react-router-dom';
+import { motion, AnimatePresence, LayoutGroup } from 'framer-motion';
 import InvitationEnvelope from '../components/InvitationEnvelope';
+import Invitation from './Invitation';
 import './Home.css';
 
 const Home = () => {
-  const [isExiting, setIsExiting] = useState(false);
-  const navigate = useNavigate();
+  const [isOpened, setIsOpened] = useState(false);
 
   const handleOpenInvitation = () => {
-    setIsExiting(true);
-    setTimeout(() => {
-      navigate('/invitation');
-    }, 1000); // Wait for the fade-out transition
+    setIsOpened(true);
   };
 
   return (
-    <AnimatePresence>
-      {!isExiting && (
-        <motion.div 
-          className="home-page-container"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 1, ease: "easeInOut" } }}
-        >
-          <div className="home-overlay"></div>
-          <div className="envelope-section">
-            <InvitationEnvelope onOpen={handleOpenInvitation} />
-          </div>
-        </motion.div>
-      )}
-    </AnimatePresence>
+    <LayoutGroup>
+      <motion.div 
+        className="home-page-container"
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+      >
+        <div className="home-overlay"></div>
+        <AnimatePresence>
+          {!isOpened && (
+            <motion.div 
+              key="envelope"
+              className="envelope-section"
+              exit={{ opacity: 0, scale: 1.1, filter: "blur(10px)", transition: { duration: 1.2, ease: [0.22, 1, 0.36, 1] } }}
+            >
+              <InvitationEnvelope onOpen={handleOpenInvitation} />
+            </motion.div>
+          )}
+        </AnimatePresence>
+        
+        <AnimatePresence>
+          {isOpened && (
+            <Invitation key="invitation" />
+          )}
+        </AnimatePresence>
+      </motion.div>
+    </LayoutGroup>
   );
 };
 

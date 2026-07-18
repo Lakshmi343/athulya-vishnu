@@ -27,17 +27,23 @@ const Invitation = () => {
   return (
     <motion.div 
       className="page-container"
-      initial={{ opacity: 0, y: 50 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 1, ease: "easeOut" }}
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      transition={{ duration: 1.5, ease: [0.22, 1, 0.36, 1] }}
       style={{
+        position: 'absolute',
+        top: 0,
+        left: 0,
         width: '100%',
         minHeight: '100vh',
-        backgroundColor: 'var(--color-ivory)',
-        zIndex: 10
+        zIndex: 50, // Higher than envelope
+        display: 'flex',
+        justifyContent: 'center',
+        alignItems: 'center'
       }}
     >
-      <InvitationCard data={weddingData} />
+      <InvitationCard data={weddingData} isCinematic={true} />
     </motion.div>
   );
 };

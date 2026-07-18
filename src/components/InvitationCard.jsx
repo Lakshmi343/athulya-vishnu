@@ -2,6 +2,8 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { MapPin, Calendar, Heart, Image as ImageIcon, Map } from 'lucide-react';
 import GoldenParticles from './GoldenParticles';
+import FloatingPetals from './FloatingPetals';
+import CountdownTimer from './CountdownTimer';
 import './InvitationCard.css';
 
 const AnimatedCard = ({ children, className = '', delay = 0 }) => (
@@ -17,15 +19,20 @@ const AnimatedCard = ({ children, className = '', delay = 0 }) => (
   </motion.div>
 );
 
-const InvitationCard = ({ data }) => {
+const InvitationCard = ({ data, isCinematic = false }) => {
   const handleMapClick = (venue) => {
     const query = encodeURIComponent(venue.replace(/\n/g, ' '));
     window.open(`https://www.google.com/maps/search/?api=1&query=${query}`, '_blank');
   };
 
   return (
-    <div className="invitation-page-wrapper">
-      {/* 1. Fullscreen Hero Section */}
+    <motion.div layoutId="invitation-card-container" className="invitation-page-wrapper" style={{ backgroundColor: 'var(--color-ivory)', width: '100%' }}>
+      <motion.div
+        initial={isCinematic ? { opacity: 0 } : { opacity: 1 }}
+        animate={{ opacity: 1 }}
+        transition={{ duration: 1, delay: isCinematic ? 0.8 : 0, ease: "easeOut" }}
+      >
+        {/* 1. Fullscreen Hero Section */}
       <section className="hero-section">
         <div className="hero-overlay"></div>
         <motion.div 
@@ -55,17 +62,18 @@ const InvitationCard = ({ data }) => {
             <MapPin size={18} className="gold-text inline-icon" />
             <span style={{ whiteSpace: 'pre-line' }}>{data.weddingDetails.venue}</span>
           </div>
+          <CountdownTimer targetDate="2026-08-30T09:00:00" />
         </motion.div>
 
       </section>
 
-      {/* 2. Detailed Info Section (Grid Layout) */}
+  
       <section className="editorial-details-section">
         <GoldenParticles />
         
         <div className="editorial-container">
           
-          {/* Couple Portrait Section */}
+
           <div className="couple-section">
             <motion.div 
               className="couple-image-wrapper"
@@ -195,7 +203,8 @@ const InvitationCard = ({ data }) => {
 
         </div>
       </section>
-    </div>
+      </motion.div>
+    </motion.div>
   );
 };
 

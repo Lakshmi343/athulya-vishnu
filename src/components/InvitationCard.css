@@ -159,6 +159,13 @@
   width: 100%;
   justify-content: space-around;
 }
+.rec-half {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
 .rec-divider {
   width: 1px;
   background-color: var(--color-gold-light);
@@ -286,4 +293,28 @@
   transform: scale(1.02);
 }
 
+@media (max-width: 768px) {
+  .hero-names { font-size: 3.5rem; }
+  .hero-event-title { font-size: 1.8rem; }
+  .logo-text { font-size: 3rem; }
+  .section-title { font-size: 2.5rem; }
+  .names-large { font-size: 2.8rem; }
+  .editorial-details-section { padding: 40px 15px; }
+  .editorial-card { padding: 20px; }
+  .hero-date-container { gap: 10px; }
+  .date-day { font-size: 2rem; }
+}
 
+@media (max-width: 480px) {
+  .hero-names { font-size: 2.8rem; }
+  .hero-event-title { font-size: 1.5rem; }
+  .logo-text { font-size: 2.5rem; }
+  .section-title { font-size: 2rem; }
+  .names-large { font-size: 2.2rem; }
+  .hero-ampersand { font-size: 1.8rem; }
+  .hero-divider { font-size: 1.2rem; }
+  .date-part { font-size: 1rem; }
+  .date-day { font-size: 1.5rem; }
+  .detail-value { font-size: 1rem; }
+  .bold-text { font-size: 1.1rem; }
+}
