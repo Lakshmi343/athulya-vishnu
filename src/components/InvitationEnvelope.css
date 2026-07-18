@@ -7,6 +7,17 @@
   z-index: 5;
   filter: drop-shadow(0 20px 30px rgba(0,0,0,0.3));
   perspective: 1500px; /* Important for 3D flap */
+  transform-style: preserve-3d;
+  will-change: transform;
+  transition: filter 0.5s ease;
+}
+
+.envelope-3d-wrapper:hover {
+  filter: drop-shadow(0 30px 45px rgba(197, 160, 89, 0.4));
+}
+
+.envelope-3d-wrapper.interacting-stage {
+  cursor: default;
 }
 
 .envelope-closed-container {
@@ -157,7 +168,7 @@
   pointer-events: auto;
 }
 
-.wax-seal-btn {
+.wax-seal-visual {
   width: 100%;
   height: 100%;
   border-radius: 50%;
@@ -167,21 +178,29 @@
   animation: pulse-glow 2s infinite cubic-bezier(0.66, 0, 0, 1);
 }
 
-.floating-open-text {
+.static-open-text {
   position: absolute;
-  top: -50px; /* Floating clearly above the seal */
+  top: 50%;
   left: 50%;
-  transform: translateX(-50%);
-  font-family: var(--font-primary);
-  font-size: 2rem; /* Much larger */
-  font-weight: 700;
-  letter-spacing: 6px;
-  color: #FFFFFF; /* White for high contrast */
-  text-transform: uppercase;
-  text-shadow: 0 0 15px rgba(197, 160, 89, 1), 0 2px 6px rgba(0,0,0,0.8);
+  transform: translate(-50%, -50%);
+  font-family: 'Playfair Display', serif; /* Or var(--font-primary) */
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 2px;
+  color: var(--color-ivory); /* Soft ivory/gold */
+  text-shadow: 0 1px 3px rgba(0,0,0,0.4);
   z-index: 25;
   pointer-events: none;
   white-space: nowrap;
+}
+
+.wax-seal-particles {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 .glow-bloom {
@@ -256,10 +275,54 @@
   .tagline-inner {
     font-size: 0.7rem;
   }
-  .wax-seal-btn {
+  .wax-seal-visual {
     width: 70px;
     height: 70px;
   }
+}
+
+/* Ambient luxury particles */
+.ambient-particles {
+  position: absolute;
+  top: 0; left: 0; width: 100%; height: 100%;
+  pointer-events: none;
+  z-index: 15;
+}
+
+.petal-particle {
+  position: absolute;
+  width: 14px;
+  height: 10px;
+  background-color: rgba(255, 240, 245, 0.85);
+  border-radius: 50% 0 50% 0;
+  box-shadow: 0 0 6px rgba(255, 200, 220, 0.6);
+}
+.p-1 { top: 10%; left: -15%; animation: floatPetal 8s infinite linear; }
+.p-2 { top: 70%; right: -20%; animation: floatPetal 12s infinite linear reverse; }
+.p-3 { bottom: -15%; left: 35%; animation: floatPetal 10s infinite linear; }
+
+@keyframes floatPetal {
+  0% { transform: translateY(0) rotate(0deg) scale(0.8); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(-120px) rotate(360deg) scale(1.2); opacity: 0; }
+}
+
+.gold-sparkle {
+  position: absolute;
+  width: 3px;
+  height: 3px;
+  background-color: #fff;
+  border-radius: 50%;
+  box-shadow: 0 0 10px 3px var(--color-gold);
+}
+.s-1 { top: 15%; left: 25%; animation: twinkle 4s infinite 0s; }
+.s-2 { top: 85%; right: 25%; animation: twinkle 5s infinite 1.5s; }
+.s-3 { top: 45%; right: -10%; animation: twinkle 3s infinite 2.5s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0; transform: scale(0.5); }
+  50% { opacity: 1; transform: scale(1.5); }
 }
 
 /* Envelope CSS updates */
@@ -292,6 +355,9 @@
 .dp-3 { left: 45%; top: 55%; animation: antiGravity 2.8s ease-out forwards 0.1s; }
 .dp-4 { left: 20%; top: 80%; animation: antiGravity 4s ease-out forwards 0.6s; }
 .dp-5 { left: 75%; top: 65%; animation: antiGravity 3.2s ease-out forwards 0.3s; }
+.dp-6 { left: 85%; top: 45%; animation: antiGravity 3.8s ease-out forwards 0.5s; }
+.dp-7 { left: 15%; top: 55%; animation: antiGravity 2.5s ease-out forwards 0.2s; }
+.dp-8 { left: 50%; top: 40%; animation: antiGravity 4.2s ease-out forwards 0.7s; }
 
 @keyframes antiGravity {
   0% { transform: translateY(0) scale(0.5); opacity: 0; }
@@ -299,6 +365,6 @@
   100% { transform: translateY(-100px) scale(0.2); opacity: 0; }
 }
 
-.wax-seal-btn {
+.wax-seal-visual {
   transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1);
 }
