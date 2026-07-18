@@ -144,7 +144,6 @@ const InvitationEnvelope = ({ onOpen }) => {
               animate={{ x: "-50%", y: [0, -8, 0], opacity: [0.8, 1, 0.8] }}
               transition={{ repeat: Infinity, duration: 3, ease: "easeInOut" }}
             >
-              OPEN
               <div className="glow-bloom"></div>
               <div className="particle particle-1"></div>
               <div className="particle particle-2"></div>
