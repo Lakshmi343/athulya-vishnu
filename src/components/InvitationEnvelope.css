@@ -1,3 +1,5 @@
+
+
 .envelope-3d-wrapper {
   width: 100%;
   max-width: 450px;
@@ -6,7 +8,7 @@
   position: relative;
   z-index: 5;
   filter: drop-shadow(0 20px 30px rgba(0,0,0,0.3));
-  perspective: 1500px; /* Important for 3D flap */
+  perspective: 1500px; 
   transform-style: preserve-3d;
   will-change: transform;
   transition: filter 0.5s ease;
@@ -50,7 +52,6 @@
   background-image: url('/assets/ivory_texture.png');
   perspective: 1500px;
   cursor: default;
-  /* Add subtle float animation */
   animation: floatEnvelope 6s ease-in-out infinite;
 }
 
@@ -64,14 +65,14 @@
   width: 100%;
   height: auto;
   display: block;
-  opacity: 0; /* Invisible, just for sizing */
+  opacity: 0; 
   pointer-events: none;
 }
 
 .envelope-back-inside {
   position: absolute;
   top: 0; left: 0; right: 0; bottom: 0;
-  background-color: var(--color-ivory-dark); /* Darker cream for the inside */
+  background-color: var(--color-ivory-dark); 
   border-radius: 12px;
   box-shadow: inset 0 0 30px rgba(0,0,0,0.1);
   z-index: 1;
@@ -84,7 +85,7 @@
   background-color: var(--color-ivory);
   border: 1px solid var(--color-gold);
   border-radius: 8px;
-  z-index: 2; /* Between back and body */
+  z-index: 2; 
   display: flex;
   justify-content: center;
   align-items: center;
@@ -111,7 +112,7 @@
   top: 0; left: 0; right: 0; bottom: 0;
   z-index: 3;
   clip-path: polygon(0 0, 50% 72%, 100% 0, 100% 100%, 0 100%);
-  pointer-events: none; /* Let clicks pass to seal */
+  pointer-events: none; 
 }
 
 .envelope-body-layer img {
@@ -155,7 +156,7 @@
 
 .wax-seal-container {
   position: absolute;
-  top: 72%; /* Match the flap point */
+  top: 72%; 
   left: 50%;
   width: 100px;
   height: 100px;
@@ -173,7 +174,6 @@
   height: 100%;
   border-radius: 50%;
   position: absolute;
-  /* Add a gentle glow to indicate it's clickable */
   box-shadow: 0 0 0 0 rgba(197, 160, 89, 0.5);
   animation: pulse-glow 2s infinite cubic-bezier(0.66, 0, 0, 1);
 }
@@ -183,11 +183,10 @@
   top: 50%;
   left: 50%;
   transform: translate(-50%, -50%);
-  font-family: 'Playfair Display', serif; /* Or var(--font-primary) */
-  font-size: 0.9rem;
+  font-family: 'Playfair Display', serif; 
   font-weight: 600;
   letter-spacing: 2px;
-  color: var(--color-ivory); /* Soft ivory/gold */
+  color: var(--color-ivory); 
   text-shadow: 0 1px 3px rgba(0,0,0,0.4);
   z-index: 25;
   pointer-events: none;

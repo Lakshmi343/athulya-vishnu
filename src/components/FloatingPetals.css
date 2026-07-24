@@ -16,6 +16,6 @@
   background-color: #FDFBF7;
   border-radius: 15px 0 15px 0;
   box-shadow: 0 0 5px rgba(0,0,0,0.1);
-  /* Optional: slightly yellowish tint to look like jasmine */
+
   background: radial-gradient(circle at 30% 30%, #ffffff, #f0ebd8);
 }

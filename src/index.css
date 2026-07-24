@@ -46,6 +46,11 @@ body {
   color: var(--color-maroon);
 }
 
+.dark-maroon-text {
+  color: #3b0909;
+  font-weight: 700;
+}
+
 .cursive-text {
   font-family: var(--font-cursive);
 }

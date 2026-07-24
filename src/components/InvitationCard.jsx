@@ -32,7 +32,7 @@ const InvitationCard = ({ data, isCinematic = false }) => {
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: isCinematic ? 0.8 : 0, ease: "easeOut" }}
       >
-        {/* 1. Fullscreen Hero Section */}
+      
       <section className="hero-section">
         <div className="hero-overlay"></div>
         <motion.div 
@@ -47,17 +47,17 @@ const InvitationCard = ({ data, isCinematic = false }) => {
             <span className="hero-ampersand gold-text">&</span> <br/>
             Vishnu
           </h1>
-          <p className="hero-small-text tracking-wide mt-20">INVITE YOU TO CELEBRATE THEIR</p>
+
           <h2 className="hero-event-title gold-text accent-text">WEDDING</h2>
-          <div className="hero-divider"><span className="gold-text">❦</span></div>
+          <div className="hero-divider"><span className="dark-maroon-text">❦</span></div>
           <div className="hero-date-container">
-            <span className="date-part">AUG</span>
-            <span className="date-divider">|</span>
-            <span className="date-part date-day">30</span>
-            <span className="date-divider">|</span>
-            <span className="date-part">2026</span>
+            <span className="date-part dark-maroon-text">AUG</span>
+            <span className="date-divider dark-maroon-text">|</span>
+            <span className="date-part date-day dark-maroon-text">30</span>
+            <span className="date-divider dark-maroon-text">|</span>
+            <span className="date-part dark-maroon-text">2026</span>
           </div>
-          <p className="hero-day">SUNDAY</p>
+          <p className="hero-day dark-maroon-text">SUNDAY</p>
           <div className="hero-venue" onClick={() => handleMapClick(data.weddingDetails.venue)} style={{ cursor: 'pointer' }}>
             <MapPin size={18} className="gold-text inline-icon" />
             <span style={{ whiteSpace: 'pre-line' }}>{data.weddingDetails.venue}</span>

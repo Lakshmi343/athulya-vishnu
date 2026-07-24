@@ -5,7 +5,7 @@ const CountdownTimer = ({ targetDate }) => {
   const [timeLeft, setTimeLeft] = useState(calculateTimeLeft());
 
   function calculateTimeLeft() {
-    const difference = +new Date(targetDate) - +new Date();
+    const difference = + new Date(targetDate) - + new Date();
     let timeLeft = {};
 
     if (difference > 0) {
@@ -34,8 +34,8 @@ const CountdownTimer = ({ targetDate }) => {
   Object.keys(timeLeft).forEach((interval) => {
     timerComponents.push(
       <div className="time-block" key={interval}>
-        <div className="time-value gold-text">{timeLeft[interval].toString().padStart(2, '0')}</div>
-        <div className="time-label">{interval.toUpperCase()}</div>
+        <div className="time-value dark-maroon-text">{timeLeft[interval].toString().padStart(2, '0')}</div>
+        <div className="time-label dark-maroon-text">{interval.toUpperCase()}</div>
       </div>
     );
   });
@@ -43,7 +43,7 @@ const CountdownTimer = ({ targetDate }) => {
   return (
     <div className="countdown-container mt-20">
       <div className="countdown-divider">
-        <span className="gold-text">~</span>
+        <span className="dark-maroon-text">~</span>
       </div>
       <div className="countdown-timer">
         {timerComponents}

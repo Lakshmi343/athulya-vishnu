@@ -33,7 +33,7 @@ const FloatingPetals = () => {
   const [petals, setPetals] = useState([]);
 
   useEffect(() => {
-    // Generate random petals
+
     const newPetals = Array.from({ length: 15 }).map((_, i) => ({
       id: i,
       delay: Math.random() * 10,

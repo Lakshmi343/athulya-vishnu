@@ -40,14 +40,14 @@ const InvitationEnvelope = ({ onOpen }) => {
    
     setTimeout(() => {
       setStage('detaching');
-    }, 600); // 0.6s for interaction
+    }, 600); 
 
-    // 3. Card rising & zooming
+  
     setTimeout(() => {
       setStage('rising');
-    }, 1800); // Wait for flap to open (1.2s)
+    }, 1800); 
     
-    // 4. Trigger seamless layout expansion
+    
     setTimeout(() => {
       onOpen();
     }, 3200);
@@ -67,7 +67,7 @@ const InvitationEnvelope = ({ onOpen }) => {
       transition={{ duration: 0.8, ease: "easeOut" }}
     >
 
-      {/* 0. Ambient luxury particles */}
+  
       <AnimatePresence>
         {(stage === 'idle' || stage === 'interacting') && (
           <motion.div 
@@ -76,23 +76,35 @@ const InvitationEnvelope = ({ onOpen }) => {
             animate={{ opacity: 1 }} 
             exit={{ opacity: 0, transition: { duration: 1 } }}
           >
-            <div className="petal-particle p-1"></div>
-            <div className="petal-particle p-2"></div>
-            <div className="petal-particle p-3"></div>
-            <div className="gold-sparkle s-1"></div>
-            <div className="gold-sparkle s-2"></div>
-            <div className="gold-sparkle s-3"></div>
+            <div className="petal-particle p-1">
+
+            </div>
+            <div className="petal-particle p-2">
+
+            </div>
+            <div className="petal-particle p-3">
+
+            </div>
+            <div className="gold-sparkle s-1">
+
+            </div>
+            <div className="gold-sparkle s-2">
+
+            </div>
+            <div className="gold-sparkle s-3">
+              
+            </div>
           </motion.div>
         )}
       </AnimatePresence>
 
-      {/* 1. Base structure layer */}
+
       <img src="/assets/wedding.png" className="envelope-base-spacer" alt="" />
       
-      {/* 2. Back of the envelope */}
+
       <div className="envelope-back-inside"></div>
 
-      {/* Golden Light & Dust Particles inside */}
+
       <AnimatePresence>
         {(stage === 'detaching' || stage === 'rising') && (
           <motion.div 
@@ -114,7 +126,7 @@ const InvitationEnvelope = ({ onOpen }) => {
         )}
       </AnimatePresence>
 
-      {/* 3. The Invitation Card that slides out */}
+
       <motion.div 
         layoutId="invitation-card-container"
         className="envelope-inner-card"
@@ -157,12 +169,12 @@ const InvitationEnvelope = ({ onOpen }) => {
         </div>
       </motion.div>
 
-      {/* 4. Bottom Body Layer of the envelope */}
+
       <div className="envelope-body-layer">
         <img src="/assets/wedding.png" alt="Envelope Body" />
       </div>
 
-      {/* 5. Top Flap Layer (Flips open) */}
+  
       <motion.div 
         className="envelope-flap-layer"
         initial={{ rotateX: 0 }}
@@ -173,7 +185,6 @@ const InvitationEnvelope = ({ onOpen }) => {
         <div className="flap-back"></div>
       </motion.div>
 
-      {/* 6. Clickable Wax Seal */}
       <AnimatePresence>
         {(stage === 'idle' || stage === 'interacting') && (
           <motion.div 

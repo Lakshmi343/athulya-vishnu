@@ -5,7 +5,7 @@ import './WaxSeal.css';
 const WaxSeal = ({ isOpened }) => {
   return (
     <div className="wax-seal-container">
-      {/* The main seal image */}
+    
       <motion.div 
         className="wax-seal-image"
         animate={{ 
@@ -17,7 +17,7 @@ const WaxSeal = ({ isOpened }) => {
         <img src="/assets/wax_seal.png" alt="Wax Seal" />
       </motion.div>
       
-      {/* Tassel swings slightly then falls away if opened, or we can just fade it out with the seal */}
+
       <motion.div 
         className="tassel"
         animate={{ 
